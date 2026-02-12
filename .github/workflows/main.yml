@@ -11,11 +11,6 @@ on:
       - '**/*.png'
   workflow_dispatch:
 
-env:
-  CDK_DEFAULT_REGION: ${{ secrets.CDK_DEFAULT_REGION}}
-  CDK_DEFAULT_ACCOUNT: ${{ secrets.CDK_DEFAULT_ACCOUNT}}
-  DOMAIN: ${{ vars.DOMAIN }}
-
 permissions:
   id-token: write   # This is required for requesting the JWT
   contents: read    # This is required for actions/checkout
@@ -23,6 +18,11 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
+    env:
+        CDK_DEFAULT_REGION: ${{ secrets.CDK_DEFAULT_REGION}}
+        CDK_DEFAULT_ACCOUNT: ${{ secrets.CDK_DEFAULT_ACCOUNT}}
+        DOMAIN: ${{ vars.DOMAIN }}
 
     steps:
       - name: Checkout Repository

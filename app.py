@@ -10,8 +10,7 @@ from resume_iac.apigw_ddb_lambda_stack import ApiDdbLambdaStack
 
 app = cdk.App()
 
-# domain_name = os.environ["DOMAIN"]
-domain_name = 'sidor.me'
+domain_name = os.environ.get("DOMAIN_NAME")
 
 api_ddb_lambda = ApiDdbLambdaStack(app, "ApiGwDdbStack",
     env=cdk.Environment(
