@@ -22,7 +22,7 @@ jobs:
     env:
         CDK_DEFAULT_REGION: ${{ secrets.CDK_DEFAULT_REGION}}
         CDK_DEFAULT_ACCOUNT: ${{ secrets.CDK_DEFAULT_ACCOUNT}}
-        DOMAIN: ${{ vars.DOMAIN }}
+        DOMAIN: ${{ vars.DOMAIN_NAME }}
 
     steps:
       - name: Checkout Repository
